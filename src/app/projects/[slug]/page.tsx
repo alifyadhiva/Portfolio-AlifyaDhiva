@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 import Nav from "@/components/Nav";
+import { BuiltWith, TechChip } from "@/components/Tech";
 import { Gauge, Monitor, Phones } from "@/components/ProjectParts";
 import { PROJECTS, bySlug } from "@/data/projects";
 import { PERSON } from "@/data/site";
@@ -36,7 +37,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <span className="eyebrow">{p.kicker}</span>
               <h1 className="engraved">{p.title}</h1>
               <div className="lead">{p.lead.map((t) => <p key={t}>{t}</p>)}</div>
-              <div className="techs" style={{ marginTop: 14 }}>{p.tech.map((t) => <span className="tech" key={t}>{t}</span>)}</div>
+              <div className="techs" style={{ marginTop: 14 }}>{p.tech.map((t) => <TechChip key={t} name={t} />)}</div>
               <div className="meta">
                 {[
                   ["Industry", p.meta.industry],
@@ -74,6 +75,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="sheet stitch" style={{ padding: "26px 30px", fontSize: 16 }}>
               {p.overview}
             </div>
+          </section>
+
+          <section className="pd-section">
+            <h2 className="engraved">Built With</h2>
+            <BuiltWith tech={p.tech} />
           </section>
 
           <section className="pd-section">
