@@ -1,3 +1,4 @@
+import ScrollTop from "@/components/ScrollTop";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -25,6 +26,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <ScrollTop />
       <Nav />
       <main className="pd-top">
         <div className="wrap">

@@ -1,3 +1,4 @@
+import ScrollTop from "@/components/ScrollTop";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, Download, ExternalLink } from "lucide-react";
@@ -14,6 +15,7 @@ const PDF = "/certs/cv/Alifya-Awalia-Dhiva-CV.pdf";
 export default function CvPage() {
   return (
     <>
+      <ScrollTop />
       <Nav />
       <main className="pd-top">
         <div className="wrap">
