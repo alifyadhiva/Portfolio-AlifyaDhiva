@@ -1,4 +1,5 @@
 "use client";
+import { TechChip } from "@/components/Tech";
 import { useRef, useState, useLayoutEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Database, Layers, Brain } from "lucide-react";
@@ -76,7 +77,7 @@ export default function Projects() {
                     </div>
                     <h4>{c.title}</h4>
                     <p>{c.text}</p>
-                    <div className="techs">{c.tech.map((t) => <span className="tech" key={t}>{t}</span>)}</div>
+                    <div className="techs">{c.tech.map((t) => <TechChip key={t} name={t} />)}</div>
                     {c.href ? (
                       <Link href={c.href} className="key block" onClick={() => click()}>
                         View Projects <ArrowRight size={16} />

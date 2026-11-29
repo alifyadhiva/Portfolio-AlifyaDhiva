@@ -544,7 +544,7 @@ export const PROJECTS: Project[] = [
       "One installable web app (PWA) where a single sign-in opens every site and module.",
       "The portal brings daily production data, offline-first exploration data entry and head-office views behind one address, so teams stop switching between separate tools and logins.",
     ],
-    tech: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Dexie", "PWA"],
+    tech: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Dexie", "PWA", "Vercel"],
     meta: {
       industry: "Mining",
       type: "Progressive Web App (multi-site portal)",
@@ -594,7 +594,7 @@ export const PROJECTS: Project[] = [
       "A field app that lets geologists record exploration data on a phone with or without signal.",
       "Data is saved on the device first and sent to the site database when a connection returns, so remote drilling sites never block data entry.",
     ],
-    tech: ["Vanilla JS", "Dexie", "Supabase", "Chart.js", "Leaflet", "PWA"],
+    tech: ["Vanilla JS", "Dexie", "Supabase", "Chart.js", "Leaflet", "PWA", "GitHub Pages"],
     meta: {
       industry: "Mining Exploration",
       type: "Progressive Web App (v2.0.0, vanilla JavaScript)",
@@ -650,7 +650,7 @@ export const PROJECTS: Project[] = [
       "A side-by-side rebuild of the exploration app on a modern stack, now running behind the portal login.",
       "Same offline-first behaviour and data model, with a redesigned interface, a command palette and a 3D drill hole view.",
     ],
-    tech: ["Next.js 16", "React 19", "Tailwind v4", "three.js", "Dexie", "Supabase"],
+    tech: ["Next.js 16", "React 19", "Tailwind v4", "three.js", "Dexie", "Supabase", "Vercel"],
     meta: {
       industry: "Mining Exploration",
       type: "Progressive Web App (Next.js static export)",
@@ -702,7 +702,7 @@ export const PROJECTS: Project[] = [
       "The newest production dashboard, built natively inside the portal and reading live from the database.",
       "It turns daily data into verdicts, causes and actions, so management sees not only what happened but what to do next.",
     ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "SQL"],
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "SQL", "Vercel"],
     meta: {
       industry: "Mining",
       type: "Interactive Dashboard",
