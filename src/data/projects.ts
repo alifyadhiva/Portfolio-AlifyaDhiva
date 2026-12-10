@@ -799,8 +799,8 @@ export const PROJECTS: Project[] = [
     ],
     metrics: {
       title: "Load Performance",
-      intro: "Block loading through Excel replaced row-by-row writes on a one-month replace test.",
-      list: [{ label: "Load time reduction", value: 90, max: 100, display: "90%+" }],
+      intro: "Block loading through Excel replaced row-by-row writes on a one-month replace test: 193 s versus over 30 min.",
+      list: [{ label: "Load speed", value: 9.3, max: 10, display: "9x faster" }],
       notes: [],
     },
     links: [{ label: "Public dummy app available soon", href: "", kind: "soon" }],
