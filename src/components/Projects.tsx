@@ -3,7 +3,7 @@ import { TechChip } from "@/components/Tech";
 import { useRef, useState, useLayoutEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Database, Layers, Brain } from "lucide-react";
-import { CARDS, type Cat } from "@/data/projects";
+import { CARDS, PROJECTS, type Cat } from "@/data/projects";
 import { Reveal, Tilt, click } from "@/lib/ui";
 
 const FILTERS: { id: "all" | Cat; label: string }[] = [
@@ -18,6 +18,20 @@ const GROUPS: { id: Cat; title: string; icon: typeof Database; color: string }[]
   { id: "ml", title: "ML Analysis", icon: Brain, color: "leather" },
   { id: "gis", title: "GIS, Geology, and Mining Projects", icon: Layers, color: "leather" },
 ];
+
+// What a visitor can check for each card: a live demo, public code, or a case study only.
+function evidenceOf(href?: string): { label: string; tone: "live" | "code" | "case" } {
+  const slug = href?.split("/").filter(Boolean).pop();
+  const links = PROJECTS.find((p) => p.slug === slug)?.links ?? [];
+  const repo = links.some((l) => l.kind === "repo");
+  const demo = links.some((l) => l.kind === "demo");
+  const priv = links.some((l) => l.kind === "soon");
+  if (priv && demo) return { label: "Case study + related demo", tone: "case" };
+  if (repo && demo) return { label: "Code + live demo", tone: "live" };
+  if (demo) return { label: "Live demo", tone: "live" };
+  if (repo) return { label: "Public code", tone: "code" };
+  return { label: "Case study, private code", tone: "case" };
+}
 
 export default function Projects() {
   const [f, setF] = useState<"all" | Cat>("all");
@@ -75,6 +89,10 @@ export default function Projects() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={`/img/${c.img}.jpg`} alt={c.title} loading="lazy" />
                     </div>
+                    {c.href && (() => {
+                      const e = evidenceOf(c.href);
+                      return <span className={`evidence ${e.tone}`}>{e.label}</span>;
+                    })()}
                     <h4>{c.title}</h4>
                     <p>{c.text}</p>
                     <div className="techs">{c.tech.map((t) => <TechChip key={t} name={t} />)}</div>
