@@ -80,7 +80,7 @@ export function Tilt({ children, className = "", max = 6 }: { children: ReactNod
 /* ---------- odometer count up ---------- */
 export function Odometer({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [v, setV] = useState(0);
+  const [v, setV] = useState(to);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;

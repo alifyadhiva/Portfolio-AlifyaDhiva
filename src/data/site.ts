@@ -20,17 +20,17 @@ export const LINKS = {
 
 export const PERSON = {
   name: "Alifya Awalia Dhiva",
-  role: "Data Engineer | GIS Analyst | Geologist",
-  roles: "Data Engineer, GIS Analyst & Geologist",
+  role: "Geospatial Data Engineer | Mining Data Systems",
+  roles: "Geospatial Data Engineer & Geologist for mining data",
   tagline:
     "I build data-driven solutions through dashboards, database systems, WebGIS and spatial analysis to support operational, geological, and mining decision-making",
 };
 
 export const STATS = [
-  { value: 10, suffix: "+", label: "Featured Projects", icon: "folder" },
+  { value: 14, suffix: "", label: "Documented Projects", icon: "folder" },
   { value: 0, text: "Database & ETL", label: "Systems", icon: "db" },
   { value: 0, text: "GIS & WebGIS", label: "Applications", icon: "layers" },
-  { value: 2, suffix: "+ Years", label: "Professional Experience", icon: "trend" },
+  { value: 3, suffix: "+ Years", label: "Professional Experience", icon: "trend" },
 ];
 
 export const ABOUT = {
@@ -110,7 +110,7 @@ export const JOBS: Job[] = [
   {
     id: "geo",
     tab: "Geological Database",
-    period: "2024 - 2026",
+    period: "2024 - 2025",
     title: "Database Geologist & Mining Development",
     org: "Hastari Corporation (PT Aneka Sinergi Investama)",
     blurb:
