@@ -6,10 +6,10 @@ import { Reveal, click } from "@/lib/ui";
 const KEYS = [
   { l: "LinkedIn", v: "linkedin.com/in/alifyadhiva", h: LINKS.linkedin, I: Linkedin },
   { l: "Email", v: LINKS.email, h: LINKS.emailCompose, I: Mail },
-  { l: "WhatsApp", v: LINKS.phone, h: LINKS.whatsapp, I: MessageCircle },
+  { l: "WhatsApp", v: LINKS.whatsappNumber, h: LINKS.whatsapp, I: MessageCircle },
   { l: "Instagram", v: "@alifyaaw", h: LINKS.instagram, I: Instagram },
   { l: "GitHub", v: "github.com/alifyadhiva", h: LINKS.github, I: Github },
-  { l: "Phone", v: LINKS.phone, h: `tel:+6287734828411`, I: Phone },
+  { l: "Phone", v: LINKS.phone, h: `tel:+6285162800027`, I: Phone },
 ];
 
 export default function Contact() {
