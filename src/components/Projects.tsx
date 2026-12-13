@@ -5,6 +5,17 @@ import Link from "next/link";
 import { ArrowRight, Database, Layers, Brain } from "lucide-react";
 import { CARDS, PROJECTS, type Cat } from "@/data/projects";
 import { Reveal, Tilt, click } from "@/lib/ui";
+import { useRouter } from "next/navigation";
+import CircularCarousel from "@/components/CircularCarousel";
+
+const CAT_LABEL: Record<Cat, string> = { data: "Data", ml: "Machine Learning", gis: "GIS & Mining" };
+const RING = CARDS.map((c) => ({
+  src: `/img/${c.img}.jpg`,
+  alt: c.title,
+  title: c.title,
+  subtitle: CAT_LABEL[c.cat],
+  href: c.href,
+}));
 
 const FILTERS: { id: "all" | Cat; label: string }[] = [
   { id: "all", label: "All" },
@@ -37,6 +48,8 @@ export default function Projects() {
   const [f, setF] = useState<"all" | Cat>("all");
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [thumb, setThumb] = useState({ left: 6, width: 60 });
+  const router = useRouter();
+  const [ringAt, setRingAt] = useState(0);
 
   useLayoutEffect(() => {
     const el = refs.current[f];
@@ -44,7 +57,7 @@ export default function Projects() {
   }, [f]);
 
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section proj-section">
       <div className="wrap">
         <Reveal>
           <div className="shead">
@@ -72,6 +85,21 @@ export default function Projects() {
             </div>
           </div>
         </Reveal>
+
+        <div className="proj-ring" aria-label="All projects, drag or use arrow keys to turn">
+          <CircularCarousel
+            items={RING}
+            preset="cylinder"
+            intro="rise"
+            cardWidth={220}
+            aspectRatio={1}
+            speed={14}
+            captions
+            fadeColor="#ece3d8"
+            onChange={setRingAt}
+            onItemClick={(it, i) => { if (i === ringAt && typeof it.href === "string") { click(); router.push(it.href); } }}
+          />
+        </div>
 
         {GROUPS.filter((g) => f === "all" || f === g.id).map((g) => (
           <div key={g.id + f}>
