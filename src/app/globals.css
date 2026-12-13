@@ -625,3 +625,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.01em
 .drift-tile:hover { transform: translateZ(var(--lift)); }
 .drift-dim { position: absolute; inset: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .drift-col { animation: none; } .drift-plane { transition: none; } }
+
+/* Projects hero ring + quiet backgrounds: the topo map stops behind these two sections */
+.proj-section, .cert-section { position: relative; isolation: isolate; }
+.proj-section::before, .cert-section::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(236,227,216,0), var(--paper) 140px, var(--paper) calc(100% - 140px), rgba(236,227,216,0));
+}
+.proj-ring { position: relative; width: 100%; height: 560px; margin: 8px 0 40px; }
+.proj-ring .circular-carousel { --cc-radius: 16px; }
+.proj-ring .circular-carousel:focus-visible { box-shadow: none; outline: 2px solid var(--ink, #3b2f25); outline-offset: 4px; border-radius: 16px; }
+@media (max-width: 720px) { .proj-ring { height: 380px; margin: 0 0 24px; } }
