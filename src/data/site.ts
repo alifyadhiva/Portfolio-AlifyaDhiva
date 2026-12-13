@@ -162,6 +162,8 @@ export const BRING = [
 export const CERTS = {
   course: [
     "Certified Data Scientist - BNSP",
+    "GEOVIA Surpac, Whittle & MineSched",
+    "Spatial Database with PostgreSQL & PostGIS",
     "Deep Learning for Geoscience",
     "SQL",
     "Data Analyst",
