@@ -31,7 +31,7 @@ export const STATS = [
   { value: 14, suffix: "", label: "Documented Projects", icon: "folder" },
   { value: 0, text: "Database & ETL", label: "Systems", icon: "db" },
   { value: 0, text: "GIS & WebGIS", label: "Applications", icon: "layers" },
-  { value: 3, suffix: "+ Years", label: "Professional Experience", icon: "trend" },
+  { value: 3, suffix: "+", label: "Years of Experience", icon: "trend" },
 ];
 
 export const ABOUT = {
