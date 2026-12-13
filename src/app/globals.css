@@ -285,6 +285,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.01em
 .card .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.22), transparent 38%); pointer-events: none; }
 .card h4 { font-family: var(--serif); font-size: 23px; line-height: 1.15; }
 .card p { font-size: 14px; color: #5b5048; flex: 1; }
+.evidence { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .02em; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.evidence.live { color: #2f6b3a; background: #e6f1e4; }
+.evidence.code { color: #2c4f7a; background: #e4ecf6; }
+.evidence.case { color: #6b5a45; background: #f1ebe2; }
 .techs { display: flex; flex-wrap: wrap; gap: 7px; }
 .tech { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); background: linear-gradient(180deg, #e4d9cb, #efe6da); box-shadow: inset 0 2px 3px rgba(70,52,38,.25), 0 1px 0 #fff; }
 .ongoing-tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
