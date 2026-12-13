@@ -3,11 +3,15 @@ import { useEffect, useState } from "react";
 import { ExternalLink, FolderOpen, X, Award } from "lucide-react";
 import { CERTS } from "@/data/site";
 import CertGallery from "./CertGallery";
+import DriftWall from "./DriftWall";
 import FeaturedCerts from "./FeaturedCerts";
 import { CERT_ITEMS } from "@/data/certs";
 import { Portal, Reveal, click } from "@/lib/ui";
 
 type Light = { img: string; title: string; sub: string } | null;
+
+// every certificate thumbnail, used as the drifting background wall
+const WALL = CERT_ITEMS.map((c) => ({ image: `/certs/${c.kind}/pages/${c.id}-thumb.jpg`, title: c.title }));
 
 export default function Certificates() {
   const [lb, setLb] = useState<Light>(null);
@@ -27,7 +31,31 @@ export default function Certificates() {
   }, [lb]);
 
   return (
-    <section id="certificates" className="section">
+    <section id="certificates" className="section cert-section">
+      <DriftWall
+        items={WALL}
+        columns={5}
+        tileWidth={200}
+        tileHeight={132}
+        gap={18}
+        tilt={16}
+        turn={-14}
+        perspective={1200}
+        depth={120}
+        speed={42}
+        direction="up"
+        variance={0.45}
+        parallax={0.6}
+        lift={64}
+        fade={0.6}
+        dim={0.66}
+        overlayColor="#ece3d8"
+        radius={14}
+        roll={0}
+        pauseOnHover={false}
+        grayscale={false}
+        interactive={false}
+      />
       <div className="wrap">
         <Reveal>
           <div className="shead">
