@@ -65,24 +65,7 @@ export default function Projects() {
               <span className="eyebrow">Selected work</span>
               <h2 className="title-lg engraved">Projects</h2>
             </div>
-            <div style={{ display: "grid", gap: 14, justifyItems: "end" }}>
-              <p>A collection of my work in data engineering, GIS Analysis, Geology and Mining</p>
-              <div className="switchbar inset" role="tablist" aria-label="Filter projects">
-                <span className="sw-thumb" style={{ left: thumb.left, width: thumb.width }} />
-                {FILTERS.map((x) => (
-                  <button
-                    key={x.id}
-                    ref={(el) => { refs.current[x.id] = el; }}
-                    role="tab"
-                    aria-selected={f === x.id}
-                    className={`sw-opt ${f === x.id ? "on" : ""}`}
-                    onClick={() => { setF(x.id); click("tick"); }}
-                  >
-                    {x.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p>A collection of my work in data engineering, GIS Analysis, Geology and Mining</p>
           </div>
         </Reveal>
 
@@ -91,7 +74,8 @@ export default function Projects() {
             items={RING}
             preset="cylinder"
             intro="rise"
-            cardWidth={220}
+            cardWidth={280}
+            gap={70}
             aspectRatio={1}
             speed={14}
             captions
@@ -99,6 +83,24 @@ export default function Projects() {
             onChange={setRingAt}
             onItemClick={(it, i) => { if (i === ringAt && typeof it.href === "string") { click(); router.push(it.href); } }}
           />
+        </div>
+
+        <div className="proj-filter">
+          <div className="switchbar inset" role="tablist" aria-label="Filter projects">
+            <span className="sw-thumb" style={{ left: thumb.left, width: thumb.width }} />
+            {FILTERS.map((x) => (
+              <button
+                key={x.id}
+                ref={(el) => { refs.current[x.id] = el; }}
+                role="tab"
+                aria-selected={f === x.id}
+                className={`sw-opt ${f === x.id ? "on" : ""}`}
+                onClick={() => { setF(x.id); click("tick"); }}
+              >
+                {x.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {GROUPS.filter((g) => f === "all" || f === g.id).map((g) => (

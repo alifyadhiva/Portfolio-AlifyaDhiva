@@ -35,7 +35,7 @@ export default function Certificates() {
       <div className="cert-banner">
         <DriftWall
           items={WALL}
-          columns={8}
+          columns={12}
           tileWidth={200}
           tileHeight={132}
           gap={18}

@@ -105,7 +105,7 @@ export default function DriftWall({
                 <img
                   src={it.image}
                   alt={interactive ? it.title : ""}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   draggable={false}
                   style={{ width: tileWidth, height: tileHeight, borderRadius: radius, filter: grayscale ? "grayscale(1)" : undefined }}
