@@ -35,7 +35,7 @@ export default function DocViewer({ doc, onClose }: { doc: Doc; onClose: () => v
     <div className="lightbox" onClick={onClose} role="dialog" aria-modal="true" aria-label={doc.title}>
       <div className="viewer" onClick={(e) => e.stopPropagation()}>
         <div className="viewer-bar leather">
-          <div style={{ minWidth: 0 }}>
+          <div className="viewer-head">
             <b className="viewer-title">{doc.title}</b>
             {doc.subtitle && <small>{doc.subtitle}</small>}
           </div>
