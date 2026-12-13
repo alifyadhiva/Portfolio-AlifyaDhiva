@@ -106,6 +106,38 @@ export const CERT_ITEMS: CertItem[] = [
     "ratio": 0.707
   },
   {
+    "id": "geovia-surpac-for-engineering",
+    "kind": "course",
+    "title": "GEOVIA Surpac for Engineering",
+    "tag": "Geoscience & Mining",
+    "pages": 1,
+    "ratio": 1.414
+  },
+  {
+    "id": "geovia-whittle-pit-pushback-optimizer",
+    "kind": "course",
+    "title": "GEOVIA Whittle for Pit and Pushback Optimizer",
+    "tag": "Geoscience & Mining",
+    "pages": 1,
+    "ratio": 1.414
+  },
+  {
+    "id": "geovia-minesched-mine-scheduling",
+    "kind": "course",
+    "title": "GEOVIA MineSched for Mine Scheduling",
+    "tag": "Geoscience & Mining",
+    "pages": 1,
+    "ratio": 1.414
+  },
+  {
+    "id": "postgresql-postgis-spatial-database",
+    "kind": "course",
+    "title": "Professional Spatial Database Management with PostgreSQL and PostGIS",
+    "tag": "SQL",
+    "pages": 2,
+    "ratio": 1.414
+  },
+  {
     "id": "bootcamp-machine-learning-ai",
     "kind": "course",
     "title": "Bootcamp Machine Learning & AI",
@@ -337,4 +369,38 @@ export const CERT_ITEMS: CertItem[] = [
     "pages": 1,
     "ratio": 0.707
   }
+];
+
+/** Highlighted credentials shown above the certificate lists. `id` must match an entry in CERT_ITEMS. */
+export type FeaturedCert = { id: string; issuer: string; date: string; badge: string; note: string };
+
+export const FEATURED_CERTS: FeaturedCert[] = [
+  {
+    id: "bnsp-data-scientist-competency-certificate",
+    issuer: "BNSP · LSP Digital Kreatif Solusi",
+    date: "Jul 2025 · valid 3 years",
+    badge: "National Competency",
+    note: "Certified Data Scientist (Ilmuwan Data) under the Indonesian Professional Certification Authority.",
+  },
+  {
+    id: "geovia-surpac-for-engineering",
+    issuer: "Dassault Systèmes GEOVIA",
+    date: "Dec 2026",
+    badge: "Mine Design",
+    note: "Mine design and engineering workflows in GEOVIA Surpac.",
+  },
+  {
+    id: "geovia-whittle-pit-pushback-optimizer",
+    issuer: "Dassault Systèmes GEOVIA",
+    date: "Dec 2026",
+    badge: "Pit Optimization",
+    note: "Open pit optimization and pushback design in GEOVIA Whittle.",
+  },
+  {
+    id: "geovia-minesched-mine-scheduling",
+    issuer: "Dassault Systèmes GEOVIA",
+    date: "Dec 2026",
+    badge: "Mine Scheduling",
+    note: "Mine production scheduling in GEOVIA MineSched.",
+  },
 ];

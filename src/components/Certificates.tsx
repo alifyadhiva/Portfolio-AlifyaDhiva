@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ExternalLink, FolderOpen, X, Award } from "lucide-react";
 import { CERTS } from "@/data/site";
 import CertGallery from "./CertGallery";
+import FeaturedCerts from "./FeaturedCerts";
 import { CERT_ITEMS } from "@/data/certs";
 import { Portal, Reveal, click } from "@/lib/ui";
 
@@ -37,6 +38,8 @@ export default function Certificates() {
             <p>Courses, awards, conference papers and peer-review activity, with the full certificates one click away.</p>
           </div>
         </Reveal>
+
+        <FeaturedCerts />
 
         <div className="cert-grid">
           <Reveal>
