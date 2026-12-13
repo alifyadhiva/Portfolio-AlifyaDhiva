@@ -16,6 +16,8 @@ export const LINKS = {
     "https://virtualipa.s3.ap-southeast-1.amazonaws.com/abstract/2024/Abstract-the-utilization-of-seismic-geomorphology-in-identifying-the-architecture-and-evolution-of-fluvio-deltaic-environmental-systems-in-the-f3-north-sea-field-netherlands-20240514103653.pdf",
   coalPaper:
     "https://scholar.ui.ac.id/en/publications/a-novel-approach-in-estimating-coal-resources-using-machine-learn/",
+  goldPaper:
+    "https://www.researchgate.net/publication/383621353_Unlocking_the_Hidden_Gold_Potential_A_Machine_Learning_Approach_for_Brownfield_Exploration",
 };
 
 export const PERSON = {
@@ -228,6 +230,12 @@ export const CERTS = {
       text: "Accurate coal seam thickness prediction is crucial for coal exploration. This study compares Artificial Neural Networks (ANN) with geostatistical methods like Ordinary Kriging and IDW in East Kalimantan. ANN showed better performance, with lower RMSE and higher R², proving its accuracy in modeling coal thickness compared to conventional methods.",
       href: LINKS.coalPaper,
       img: "paper2",
+    },
+    {
+      title: "Unlocking the Hidden Gold Potential: A Machine Learning Approach for Brownfield Exploration",
+      venue: "MGEI Annual Convention 2023",
+      text: "Inactive gold exploration sites in Kabupaten Luwu, Sulawesi may still hold untapped resources. This study built a mineral prospectivity workflow for mesothermal gold that combines hyperspectral remote sensing, DPCA and a Back-Propagation Neural Network (BPNN), backed by geological analysis. DPCA and BPNN targets covered only 1.5% and 2% of the study area while capturing 80-90% of the mineralizing processes, showing these brownfield sites remain prospective.",
+      href: LINKS.goldPaper,
     },
   ],
 };
