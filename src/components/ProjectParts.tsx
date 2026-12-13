@@ -38,11 +38,13 @@ export function Monitor({ images }: { images: { src: string; cap: string }[] }) 
       {zoom && (
         <Portal>
         <div className="lightbox" onClick={() => setZoom(false)} role="dialog" aria-modal="true" aria-label={cur.cap}>
-          <button className="iconkey lb-x" onClick={() => setZoom(false)} aria-label="Close"><X size={18} /></button>
-          <div className="lb-card" onClick={(e) => e.stopPropagation()}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/img/${cur.src}.jpg`} alt={cur.cap} />
-            <div className="t"><b>{cur.cap}</b></div>
+          <div className="lb-wrap" onClick={(e) => e.stopPropagation()}>
+            <button className="iconkey lb-x" onClick={() => setZoom(false)} aria-label="Close"><X size={18} /></button>
+            <div className="lb-card" onClick={(e) => e.stopPropagation()}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/img/${cur.src}.jpg`} alt={cur.cap} />
+              <div className="t"><b>{cur.cap}</b></div>
+            </div>
           </div>
         </div>
         </Portal>
@@ -78,13 +80,15 @@ export function Phones({ items }: { items: { src: string; cap: string }[] }) {
       {cur && (
         <Portal>
           <div className="lightbox" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label={cur.cap}>
-            <button className="iconkey lb-x" onClick={() => setOpen(null)} aria-label="Close"><X size={18} /></button>
-            <div className="lb-card phone-lb" onClick={(e) => e.stopPropagation()}>
-              <div className="phone big"><span className="cam" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/img/${cur.src}.jpg`} alt={cur.cap} />
+            <div className="lb-wrap" onClick={(e) => e.stopPropagation()}>
+              <button className="iconkey lb-x" onClick={() => setOpen(null)} aria-label="Close"><X size={18} /></button>
+              <div className="lb-card phone-lb" onClick={(e) => e.stopPropagation()}>
+                <div className="phone big"><span className="cam" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/img/${cur.src}.jpg`} alt={cur.cap} />
+                </div>
+                <div className="t"><b>{cur.cap}</b></div>
               </div>
-              <div className="t"><b>{cur.cap}</b></div>
             </div>
           </div>
         </Portal>

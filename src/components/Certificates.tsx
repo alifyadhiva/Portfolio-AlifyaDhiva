@@ -146,11 +146,13 @@ export default function Certificates() {
       {lb && (
         <Portal>
         <div className="lightbox" onClick={() => setLb(null)} role="dialog" aria-modal="true" aria-label={lb.title}>
-          <button className="iconkey lb-x" onClick={() => setLb(null)} aria-label="Close"><X size={18} /></button>
-          <div className="lb-card" onClick={(e) => e.stopPropagation()}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/img/${lb.img}.jpg`} alt={lb.title} />
-            <div className="t"><b>{lb.title}</b><span style={{ fontSize: 14, color: "var(--ink-soft)" }}>{lb.sub}</span></div>
+          <div className="lb-wrap" onClick={(e) => e.stopPropagation()}>
+            <button className="iconkey lb-x" onClick={() => setLb(null)} aria-label="Close"><X size={18} /></button>
+            <div className="lb-card" onClick={(e) => e.stopPropagation()}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/img/${lb.img}.jpg`} alt={lb.title} />
+              <div className="t"><b>{lb.title}</b><span style={{ fontSize: 14, color: "var(--ink-soft)" }}>{lb.sub}</span></div>
+            </div>
           </div>
         </div>
         </Portal>
