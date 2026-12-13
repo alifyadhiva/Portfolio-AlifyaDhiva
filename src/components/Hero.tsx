@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import TerrainField from "@/components/TerrainField";
 import Link from "next/link";
 import { ArrowRight, FileText, Database, FolderOpen, Github, Layers, Linkedin, Mail, MessageCircle, TrendingUp } from "lucide-react";
@@ -11,10 +11,28 @@ const ICONS = { folder: FolderOpen, db: Database, layers: Layers, trend: Trendin
 export default function Hero() {
   const [holes, setHoles] = useState(0);
   const onDrill = useCallback((n: number) => setHoles(n), []);
+  const field = useRef<HTMLDivElement>(null);
+
+  // parallax: the name floats up faster than the map as you scroll away
+  useEffect(() => {
+    const el = field.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, el.offsetHeight);
+        el.style.setProperty("--sy", String(y));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
 
   return (
     <section id="home" className="hero">
-      <div className="hero-field">
+      <div className="hero-field" ref={field} tabIndex={0} aria-label="Interactive topographic map. Press Enter to drill a hole.">
         <TerrainField onDrill={onDrill} />
         <div className="hero-center">
           <span className="eyebrow">Geology · GIS · Data engineering</span>
@@ -37,7 +55,7 @@ export default function Hero() {
           </div>
         </div>
         <p className="drill-hint" aria-live="polite">
-          {holes === 0 ? "Click or tap the map to drill a hole" : `${holes} ${holes === 1 ? "hole" : "holes"} drilled · the data follows the newest one`}
+          {holes === 0 ? "Click, tap or press Enter on the map to drill a hole" : `${holes} ${holes === 1 ? "hole" : "holes"} drilled · the data follows the newest one`}
         </p>
       </div>
 
