@@ -32,40 +32,45 @@ export default function Certificates() {
 
   return (
     <section id="certificates" className="section cert-section">
-      <DriftWall
-        items={WALL}
-        columns={5}
-        tileWidth={200}
-        tileHeight={132}
-        gap={18}
-        tilt={16}
-        turn={-14}
-        perspective={1200}
-        depth={120}
-        speed={42}
-        direction="up"
-        variance={0.45}
-        parallax={0.6}
-        lift={64}
-        fade={0.6}
-        dim={0.66}
-        overlayColor="#ece3d8"
-        radius={14}
-        roll={0}
-        pauseOnHover={false}
-        grayscale={false}
-        interactive={false}
-      />
-      <div className="wrap">
-        <Reveal>
-          <div className="shead">
-            <div>
-              <span className="eyebrow">Credentials</span>
-              <h2 className="title-lg engraved">Certificates, Honors & Publications</h2>
+      <div className="cert-banner">
+        <DriftWall
+          items={WALL}
+          columns={8}
+          tileWidth={200}
+          tileHeight={132}
+          gap={18}
+          tilt={16}
+          turn={-14}
+          perspective={1200}
+          depth={120}
+          speed={42}
+          direction="up"
+          variance={0.45}
+          parallax={0.6}
+          lift={64}
+          fade={0.6}
+          dim={0.42}
+          overlayColor="#ece3d8"
+          radius={14}
+          roll={0}
+          pauseOnHover={false}
+          grayscale={false}
+          interactive={false}
+        />
+        <div className="wrap cert-banner-head">
+          <Reveal>
+            <div className="shead">
+              <div>
+                <span className="eyebrow">Credentials</span>
+                <h2 className="title-lg engraved">Certificates, Honors & Publications</h2>
+              </div>
+              <p>Courses, awards, conference papers and peer-review activity, with the full certificates one click away.</p>
             </div>
-            <p>Courses, awards, conference papers and peer-review activity, with the full certificates one click away.</p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
+      </div>
+      <div className="wrap">
+
 
         <FeaturedCerts />
 

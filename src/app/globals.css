@@ -603,14 +603,19 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.01em
 /* ---------- drift wall (certificates background) ---------- */
 .cert-section { position: relative; isolation: isolate; overflow: hidden; }
 /* the wall stays pinned to the screen while you scroll through the section */
-.cert-section > .drift-wall { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; z-index: -1; }
+.cert-section { padding-top: 0; }
+.cert-banner { position: relative; height: 600px; display: grid; align-items: center; margin-bottom: 8px; }
+.cert-banner > .drift-wall { position: absolute; inset: 0; z-index: -1; }
+.cert-banner-head { position: relative; }
+.cert-banner-head .shead { background: rgba(236,227,216,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 22px; box-shadow: 0 20px 50px -24px rgba(60,40,20,.35); padding: 36px 40px; margin: 0 -40px; }
+@media (max-width: 720px) { .cert-banner { height: 520px; } .cert-banner-head .shead { padding: 24px 18px; margin: 0 -8px; } }
 .drift-wall { position: relative; overflow: hidden; }
 .drift-plane {
-  position: absolute; left: 50%; top: -25vh; display: flex;
-  transform-style: preserve-3d; transform-origin: 50% 40vh;
+  position: absolute; left: 50%; top: -30%; display: flex; width: max-content;
+  transform-style: preserve-3d; transform-origin: 50% 50%;
   transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.drift-col { display: flex; flex-direction: column; animation: drift-up linear infinite; will-change: transform; }
+.drift-col { flex-shrink: 0; display: flex; flex-direction: column; animation: drift-up linear infinite; will-change: transform; }
 .drift-col.down { animation-name: drift-down; }
 @keyframes drift-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @keyframes drift-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
