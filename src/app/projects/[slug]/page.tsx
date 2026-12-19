@@ -100,11 +100,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h2 className="engraved">System Architecture</h2>
             <div className="pipeline raised" style={{ position: "relative" }}>
               <span className="screw tl" /><span className="screw tr" /><span className="screw bl" /><span className="screw br" />
-              <b style={{ fontFamily: "var(--serif)", fontSize: 22 }}>{p.archTitle}</b>
+              <b className="arch-title">{p.archTitle}</b>
               <p style={{ color: "#52483f", margin: "8px 0 0", maxWidth: 860 }}>{p.archDesc}</p>
               <div className="pipe-flow">
                 {p.flow.map((f, i) => (
-                  <div key={f + i} style={{ display: "flex", alignItems: "center" }}>
+                  <div key={f + i} className="pstep">
                     <div className="pnode leather">{f}</div>
                     {i < p.flow.length - 1 && <span className="ppipe" />}
                   </div>
