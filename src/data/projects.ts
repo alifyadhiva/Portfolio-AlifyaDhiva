@@ -638,7 +638,10 @@ export const PROJECTS: Project[] = [
       { src: "xp1-p4", cap: "Distribution hour" },
       { src: "xp1-p5", cap: "Drilling progress" },
     ],
-    links: [{ label: "Public demo available soon", href: "", kind: "soon" }],
+    links: [
+      { label: "View Live Demo (dummy data)", href: "https://alifyadhiva.github.io/exploration-pwa-v1/", kind: "demo" },
+      { label: "View Code on GitHub", href: "https://github.com/alifyadhiva/exploration-pwa-v1", kind: "repo" },
+    ],
     related: [
       { slug: "exploration-pwa-v2", label: "Exploration PWA v2" },
       { slug: "opd-integrated", label: "Integrated Data System Portal" },
@@ -690,7 +693,10 @@ export const PROJECTS: Project[] = [
       { src: "xp2-p1", cap: "Collar input" },
       { src: "xp2-p2", cap: "As-built GPS" },
     ],
-    links: [{ label: "Private project (login required)", href: "", kind: "soon" }],
+    links: [
+      { label: "View Live Demo (dummy data)", href: "https://exploration-pwa-v2-demo.vercel.app", kind: "demo" },
+      { label: "View Code on GitHub", href: "https://github.com/alifyadhiva/exploration-pwa-v2-demo", kind: "repo" },
+    ],
     related: [
       { slug: "exploration-pwa-v1", label: "Exploration PWA v1" },
       { slug: "opd-integrated", label: "Integrated Data System Portal" },
