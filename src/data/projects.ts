@@ -686,6 +686,13 @@ export const PROJECTS: Project[] = [
     images: [
       { src: "xp2-d1", cap: "3D Hole view" },
       { src: "xp2-d2", cap: "Login" },
+      { src: "xp2-d3", cap: "Dashboard: drilling progress vs plan" },
+      { src: "xp2-d4", cap: "Dashboard: rig hours and sample status" },
+      { src: "xp2-d5", cap: "Data QC: issues and QAQC summary" },
+      { src: "xp2-d6", cap: "QAQC geochemistry: lab batch status" },
+      { src: "xp2-d7", cap: "Lab analysis workbook sheets" },
+      { src: "xp2-d8", cap: "Data Records" },
+      { src: "xp2-d9", cap: "Collar input" },
     ],
     phones: [
       { src: "xp2-p3", cap: "Login" },
