@@ -7,7 +7,8 @@ export const LINKS = {
     "https://mail.google.com/mail/u/0/?view=cm&tf=1&fs=1&to=alifyadhivaa@gmail.com",
   whatsapp: "http://wa.me/6287734828411",
   instagram: "https://www.instagram.com/alifyaaw/",
-  phone: "(+62) 877-3482-8411",
+  phone: "(+62) 851-6280-0027",
+  whatsappNumber: "(+62) 877-3482-8411",
   courseFolder:
     "https://drive.google.com/drive/folders/12JkXeQYWUQOL0Xo0EhUhJAc7lYrqXyyE?usp=sharing",
   appreciationFolder:
@@ -32,7 +33,7 @@ export const STATS = [
   { value: 14, suffix: "", label: "Documented Projects", icon: "folder" },
   { value: 0, text: "Database & ETL", label: "Systems", icon: "db" },
   { value: 0, text: "GIS & WebGIS", label: "Applications", icon: "layers" },
-  { value: 3, suffix: "+ Years", label: "Professional Experience", icon: "trend" },
+  { value: 3, suffix: "+", label: "Years of Experience", icon: "trend" },
 ];
 
 export const ABOUT = {
