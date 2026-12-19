@@ -337,6 +337,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.01em
 .polaroid .sub { font-size: 11.5px; color: #7d6a58; margin-top: 3px; }
 .polaroid .pin { position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e0f0ff, #3d7fd4 45%, #123a7d); box-shadow: 0 5px 5px rgba(0,0,0,.4); z-index: 2; }
 .papers { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px; }
+.papers > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .paper { padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 10px; }
 .paper h4 { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
 .paper .venue { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); letter-spacing: .04em; }
