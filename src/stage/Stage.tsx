@@ -15,8 +15,9 @@ const VIEWS: Record<string, View> = {
   open: V({ az: 225 * D, el: 13 * D, dist: 40, ty: -0.9, ex: 1, oy: 0.05, hu: 13.4 }),
   model: V({ az: 262 * D, el: 30 * D, dist: 24, ex: 1, md: 1, ty: -2.9, ox: 0.22, hu: 11 }),
   bench1: V({ az: 300 * D, el: 36 * D, dist: 21, tx: 0.4, ty: -1.3, ox: 0.23 }),
-  bench2: V({ az: 345 * D, el: 38 * D, dist: 16, tx: 0.5, ty: -1.8, tz: 0.3, ox: 0.23 }),
-  bench3: V({ az: 392 * D, el: 44 * D, dist: 12, tx: 0.5, ty: -2.4, tz: 0.35, ox: 0.23 }),
+  bench2: V({ az: 330 * D, el: 37 * D, dist: 17.5, tx: 0.45, ty: -1.6, tz: 0.2, ox: 0.23 }),
+  bench3: V({ az: 361 * D, el: 40 * D, dist: 14.5, tx: 0.5, ty: -2, tz: 0.3, ox: 0.23 }),
+  bench4: V({ az: 392 * D, el: 44 * D, dist: 12, tx: 0.5, ty: -2.4, tz: 0.35, ox: 0.23 }),
   plan: V({ az: 450 * D, el: 88.5 * D, dist: 26, ox: 0.22, hu: 10.6 }),
 };
 /** scroll range, in screens from the top of the skills section, over which the layers light up */
