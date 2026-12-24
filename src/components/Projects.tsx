@@ -1,147 +1,99 @@
 "use client";
-import { TechChip } from "@/components/Tech";
-import { useRef, useState, useLayoutEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Database, Layers, Brain } from "lucide-react";
-import { CARDS, PROJECTS, type Cat } from "@/data/projects";
-import { Reveal, Tilt, click } from "@/lib/ui";
-import { useRouter } from "next/navigation";
-import CircularCarousel from "@/components/CircularCarousel";
+import { CARDS, PROJECTS, type Card, type Cat } from "@/data/projects";
+import { Reveal, click } from "@/lib/ui";
+import { Stat } from "@/components/About";
 
-const CAT_LABEL: Record<Cat, string> = { data: "Data", ml: "Machine Learning", gis: "GIS & Mining" };
-const RING = CARDS.map((c) => ({
-  src: `/img/${c.img}.jpg`,
-  alt: c.title,
-  title: c.title,
-  subtitle: CAT_LABEL[c.cat],
-  href: c.href,
-}));
-
+const CAT: Record<Cat, string> = { data: "Data", ml: "Machine learning", gis: "GIS & mining" };
 const FILTERS: { id: "all" | Cat; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "data", label: "Data" },
-  { id: "ml", label: "ML" },
-  { id: "gis", label: "GIS" },
-];
-
-const GROUPS: { id: Cat; title: string; icon: typeof Database; color: string }[] = [
-  { id: "data", title: "Data Projects", icon: Database, color: "leather" },
-  { id: "ml", title: "ML Analysis", icon: Brain, color: "leather" },
-  { id: "gis", title: "GIS, Geology, and Mining Projects", icon: Layers, color: "leather" },
+  { id: "data", label: CAT.data },
+  { id: "ml", label: CAT.ml },
+  { id: "gis", label: CAT.gis },
 ];
 
 // What a visitor can check for each card: a live demo, public code, or a case study only.
-function evidenceOf(href?: string): { label: string; tone: "live" | "code" | "case" } {
-  const slug = href?.split("/").filter(Boolean).pop();
+function evidenceOf(href?: string) {
+  if (!href) return "In progress";
+  const slug = href.split("/").filter(Boolean).pop();
   const links = PROJECTS.find((p) => p.slug === slug)?.links ?? [];
-  const repo = links.some((l) => l.kind === "repo");
-  const demo = links.some((l) => l.kind === "demo");
-  const priv = links.some((l) => l.kind === "soon");
-  if (priv && demo) return { label: "Case study + related demo", tone: "case" };
-  if (repo && demo) return { label: "Code + live demo", tone: "live" };
-  if (demo) return { label: "Live demo", tone: "live" };
-  if (repo) return { label: "Public code", tone: "code" };
-  return { label: "Case study, private code", tone: "case" };
+  const has = (k: string) => links.some((l) => l.kind === k);
+  if (has("soon") && has("demo")) return "Case study + related demo";
+  if (has("repo") && has("demo")) return "Code + live demo";
+  if (has("demo")) return "Live demo";
+  if (has("repo")) return "Public code";
+  return "Case study, private code";
+}
+
+function Shot({ c }: { c: Card }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/img/${c.img}.jpg`} alt="" loading="lazy" />;
+}
+
+function Row({ c, on, show }: { c: Card; on: boolean; show: () => void }) {
+  const inner = (
+    <>
+      <span className="row-shot"><Shot c={c} /></span>
+      <span className="row-main">
+        <b>{c.title}</b>
+        <span className="row-text">{c.text}</span>
+      </span>
+      <span className="row-meta mono"><span>{CAT[c.cat]}</span><span>{evidenceOf(c.href)}</span></span>
+    </>
+  );
+  const props = { className: `row ${on ? "on" : ""}`, onPointerEnter: show, onFocus: show };
+  return (
+    <li>
+      {c.href ? <Link {...props} href={c.href} onClick={() => click()}>{inner}</Link> : <div {...props}>{inner}</div>}
+    </li>
+  );
 }
 
 export default function Projects() {
   const [f, setF] = useState<"all" | Cat>("all");
-  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [thumb, setThumb] = useState({ left: 6, width: 60 });
-  const router = useRouter();
-  const [ringAt, setRingAt] = useState(0);
-
-  useLayoutEffect(() => {
-    const el = refs.current[f];
-    if (el) setThumb({ left: el.offsetLeft, width: el.offsetWidth });
-  }, [f]);
+  const [id, setId] = useState(CARDS[0].id);
+  const list = CARDS.filter((c) => f === "all" || c.cat === f);
+  const cur = list.find((c) => c.id === id) ?? list[0];
+  const live = PROJECTS.filter((p) => p.links.some((l) => l.kind === "demo") && !p.links.some((l) => l.kind === "soon")).length;
 
   return (
-    <section id="projects" className="section proj-section">
-      <div className="wrap">
-        <Reveal>
-          <div className="shead">
-            <div>
-              <span className="eyebrow">Selected work</span>
-              <h2 className="title-lg engraved">Projects</h2>
-            </div>
-            <p>A collection of my work in data engineering, GIS Analysis, Geology and Mining</p>
-          </div>
+    <>
+      <section id="projects" className="chapter day" data-tone="day" data-view="model">
+        <Reveal className="copy">
+          <p className="label">03 / Projects</p>
+          <h2>from raw ground to a block model.</h2>
+          <p className="body">A collection of my work in data engineering, machine learning, GIS analysis, geology and mining.</p>
+          <dl className="stats">
+            <Stat k="Case studies" v={String(PROJECTS.length)} />
+            <Stat k="With a live demo" v={String(live)} />
+          </dl>
         </Reveal>
-
-        <div className="proj-ring" aria-label="All projects, drag or use arrow keys to turn">
-          <CircularCarousel
-            items={RING}
-            preset="cylinder"
-            intro="rise"
-            cardWidth={280}
-            gap={70}
-            aspectRatio={1}
-            speed={14}
-            captions
-            fadeColor="#ece3d8"
-            onChange={setRingAt}
-            onItemClick={(it, i) => { if (i === ringAt && typeof it.href === "string") { click(); router.push(it.href); } }}
-          />
+      </section>
+      <section className="solid day index" data-tone="day" data-solid aria-label="Project list">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {FILTERS.map((x) => (
+            <button key={x.id} aria-pressed={f === x.id} onClick={() => { setF(x.id); click("tick"); }}>
+              {x.label} <sup>{x.id === "all" ? CARDS.length : CARDS.filter((c) => c.cat === x.id).length}</sup>
+            </button>
+          ))}
         </div>
-
-        <div className="proj-filter">
-          <div className="switchbar inset" role="tablist" aria-label="Filter projects">
-            <span className="sw-thumb" style={{ left: thumb.left, width: thumb.width }} />
-            {FILTERS.map((x) => (
-              <button
-                key={x.id}
-                ref={(el) => { refs.current[x.id] = el; }}
-                role="tab"
-                aria-selected={f === x.id}
-                className={`sw-opt ${f === x.id ? "on" : ""}`}
-                onClick={() => { setF(x.id); click("tick"); }}
-              >
-                {x.label}
-              </button>
-            ))}
+        <div className="index-grid">
+          <ul className="rows">
+            {list.map((c) => <Row key={c.id} c={c} on={c.id === cur.id} show={() => setId(c.id)} />)}
+          </ul>
+          <div className="preview" aria-hidden>
+            <figure key={cur.id}>
+              <div className="preview-shot"><Shot c={cur} /></div>
+              <figcaption className="titleblock mono">
+                <p>{cur.title}</p>
+                <p>{cur.tech.join(" / ")}</p>
+                <p>{evidenceOf(cur.href)}</p>
+              </figcaption>
+            </figure>
           </div>
         </div>
-
-        {GROUPS.filter((g) => f === "all" || f === g.id).map((g) => (
-          <div key={g.id + f}>
-            <div className="group-title">
-              <span className={`chip ${g.color}`}><g.icon size={22} /></span>
-              <h3 className="engraved">{g.title}</h3>
-              <span className="rule" />
-            </div>
-            <div className="cards">
-              {CARDS.filter((c) => c.cat === g.id).map((c, n) => (
-                <Tilt key={c.id} className="card sheet" max={5}>
-                  <div style={{ animationDelay: `${n * 60}ms`, display: "contents" }}>
-                    <span className="pin" />
-                    <div className="shot">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/img/${c.img}.jpg`} alt={c.title} loading="lazy" />
-                    </div>
-                    {c.href && (() => {
-                      const e = evidenceOf(c.href);
-                      return <span className={`evidence ${e.tone}`}>{e.label}</span>;
-                    })()}
-                    <h4>{c.title}</h4>
-                    <p>{c.text}</p>
-                    <div className="techs">{c.tech.map((t) => <TechChip key={t} name={t} />)}</div>
-                    {c.href ? (
-                      <Link href={c.href} className="key block" onClick={() => click()}>
-                        View Projects <ArrowRight size={16} />
-                      </Link>
-                    ) : (
-                      <span className="key block" aria-disabled="true" style={{ cursor: "default" }}>
-                        <span className="led" /> Ongoing Projects
-                      </span>
-                    )}
-                  </div>
-                </Tilt>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

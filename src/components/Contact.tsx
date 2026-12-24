@@ -1,40 +1,33 @@
-"use client";
-import { Github, Instagram, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import { LINKS } from "@/data/site";
-import { Reveal, click } from "@/lib/ui";
 
-const KEYS = [
-  { l: "LinkedIn", v: "linkedin.com/in/alifyadhiva", h: LINKS.linkedin, I: Linkedin },
-  { l: "Email", v: LINKS.email, h: LINKS.emailCompose, I: Mail },
-  { l: "WhatsApp", v: LINKS.whatsappNumber, h: LINKS.whatsapp, I: MessageCircle },
-  { l: "Instagram", v: "@alifyaaw", h: LINKS.instagram, I: Instagram },
-  { l: "GitHub", v: "github.com/alifyadhiva", h: LINKS.github, I: Github },
-  { l: "Phone", v: LINKS.phone, h: `tel:+6285162800027`, I: Phone },
+const WAYS = [
+  { l: "Email", v: LINKS.email, h: `mailto:${LINKS.email}` },
+  { l: "LinkedIn", v: "in/alifyadhiva", h: LINKS.linkedin },
+  { l: "GitHub", v: "alifyadhiva", h: LINKS.github },
+  { l: "WhatsApp", v: LINKS.whatsappNumber, h: LINKS.whatsapp },
+  { l: "Phone", v: LINKS.phone, h: "tel:+6285162800027" },
+  { l: "Instagram", v: "@alifyaaw", h: LINKS.instagram },
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className="contact">
-      <div className="wrap">
-        <Reveal>
-          <div className="desk">
-            <div className="bg" />
-            <span className="screw tl" /><span className="screw tr" /><span className="screw bl" /><span className="screw br" />
-            <span className="eyebrow" style={{ color: "#d9c7ad", textShadow: "none" }}>Contact</span>
-            <h2>Reach Out to Me</h2>
-            <p>Have a data, GIS, or mining project in mind? Press a key to start the conversation.</p>
-            <div className="contact-keys">
-              {KEYS.map(({ l, v, h, I }) => (
-                <a key={l} className="ckey" href={h} target={h.startsWith("tel") ? undefined : "_blank"} rel="noreferrer" onClick={() => click()}>
-                  <span className="ci leather"><I size={20} /></span>
-                  <span><small>{l}</small><b>{v}</b></span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-        <p className="footer">© 2026 Alifya Awalia Dhiva · Data Engineer | GIS Analyst | Geologist</p>
-      </div>
+    <section id="contact" className="solid night outro" data-tone="night" data-solid>
+      <p className="outro-ask">Have a data, GIS, or mining project in mind?</p>
+      <h2 className="outro-mark">Alifya<span>.</span></h2>
+      <ul className="ways">
+        {WAYS.map((w) => (
+          <li key={w.l}>
+            <a href={w.h} target={w.h.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+              <span className="mono">{w.l}</span><b>{w.v}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <footer>
+        <p>© 2026 Alifya Awalia Dhiva</p>
+        <p>The pit is an illustration, not a real site.</p>
+        <a href="#home">Back to the start</a>
+      </footer>
     </section>
   );
 }

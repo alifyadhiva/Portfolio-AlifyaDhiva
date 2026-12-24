@@ -30,7 +30,7 @@ export default function CertGallery({ tab, setTab }: { tab: "course" | "apprecia
       <div className="gal-head">
         <div className="switchbar inset" role="tablist" aria-label="Certificate type">
           {(["course", "appreciation"] as const).map((t) => (
-            <button key={t} role="tab" aria-selected={tab === t} className={`sw-opt ${tab === t ? "on" : ""}`} style={tab === t ? { background: "linear-gradient(180deg,#8a7d74,#5d534d 55%,#3f3731)", boxShadow: "inset 0 1.5px 0 rgba(255,255,255,.35), 0 3px 6px rgba(40,28,20,.55)" } : undefined} onClick={() => { setTab(t); setTag("All"); click("tick"); }}>
+            <button key={t} role="tab" aria-selected={tab === t} className={`sw-opt ${tab === t ? "on" : ""}`} onClick={() => { setTab(t); setTag("All"); click("tick"); }}>
               {t === "course" ? "Course Certificates" : "Certificates of Appreciation"}
               <span className="count">{CERT_ITEMS.filter((c) => c.kind === t).length}</span>
             </button>
