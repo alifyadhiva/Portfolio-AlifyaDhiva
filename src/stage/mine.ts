@@ -15,6 +15,8 @@ export type View = {
   ex: number;
   /** 0 ground, 1 block model */
   md: number;
+  /** portrait only: the strip of screen (px) the object must stay inside, and its height in scene units (0 = may bleed) */
+  ft: number; fb: number; hu: number;
 };
 
 const S = 10; // footprint
@@ -22,6 +24,7 @@ const H = S / 2;
 const BASE = -4.4;
 const PIT = { x: 0.5, z: 0.35, r0: 0.75, r1: 3.75, depth: 2.75, bench: 0.34 };
 const LIFT = [3.5, 1.95, 0.5, -0.75];
+const GROW = 0.07; // how much the highlighted layer slides out
 
 /* ---------- noise ---------- */
 const hash = (x: number, y: number) => {
@@ -118,16 +121,19 @@ function layerGeometry(top: (x: number, z: number) => number, bot: (x: number, z
 const GLSL_COMMON = `
 varying vec3 vObj;
 uniform float uCut;
+uniform float uDim;
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
 float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
 `;
-type Dissolve = THREE.MeshStandardMaterial & { cut: { value: number } };
+type Dissolve = THREE.MeshStandardMaterial & { cut: { value: number }; dim: { value: number } };
 function ground(color: string, second: string, opts: { bands?: number; contours?: boolean; instanced?: boolean } = {}): Dissolve {
   const m = new THREE.MeshStandardMaterial({ color, roughness: 0.95, metalness: 0, side: THREE.DoubleSide }) as Dissolve;
   m.cut = { value: 0 };
+  m.dim = { value: 0 };
   const alt = new THREE.Color(second);
   m.onBeforeCompile = (s) => {
     s.uniforms.uCut = m.cut;
+    s.uniforms.uDim = m.dim;
     s.uniforms.uAlt = { value: alt };
     s.vertexShader = s.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vObj;")
@@ -146,7 +152,8 @@ function ground(color: string, second: string, opts: { bands?: number; contours?
         ${opts.contours ? `
         float lv = vObj.y / 0.17;
         float cl = abs(fract(lv - 0.5) - 0.5) / max(fwidth(lv), 1e-4);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.95, 0.88), (1.0 - clamp(cl, 0.0, 1.0)) * 0.34 * step(fwidth(lv), 0.6));` : ""}`);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.95, 0.88), (1.0 - clamp(cl, 0.0, 1.0)) * 0.34 * step(fwidth(lv), 0.6));` : ""}
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.74, 0.77, 0.73), uDim * 0.82);`);
   };
   m.customProgramCacheKey = () => JSON.stringify(opts);
   return m;
@@ -154,7 +161,7 @@ function ground(color: string, second: string, opts: { bands?: number; contours?
 
 export type Mine = {
   resize(w: number, h: number): void;
-  render(v: View, t: number, night: number): void;
+  render(v: View, t: number, night: number, focus: number[]): void;
   /** screen position of a layer's left or right corner */
   corner(layer: number, side: "left" | "right"): { x: number; y: number };
   dispose(): void;
@@ -199,6 +206,7 @@ export function createMine(canvas: HTMLCanvasElement, small: boolean): Mine {
 
   /* trees: they give the block its scale */
   const treeMat = new THREE.MeshStandardMaterial({ color: "#3f5a38", roughness: 1, flatShading: true });
+  const treeInk = treeMat.color.clone(), ghost = new THREE.Color(0.74, 0.77, 0.73);
   const spots: THREE.Matrix4[] = [];
   for (let i = 0; i < 1500 && spots.length < 420; i++) {
     const x = (hash(i, 1) - 0.5) * (S - 0.3), z = (hash(i, 2) - 0.5) * (S - 0.3);
@@ -296,9 +304,10 @@ export function createMine(canvas: HTMLCanvasElement, small: boolean): Mine {
       renderer.setSize(w, h, false);
       cam.aspect = w / h;
     },
-    render(v, t, night) {
+    render(v, t, night, focus) {
       const fit = Math.max(1, (cam.aspect > 1.05 ? 1.7 : 1.12) / cam.aspect);
-      const d = v.dist * fit;
+      const room = v.fb - v.ft;
+      const d = Math.max(v.dist * fit, room > 0 ? (Hh * v.hu) / (0.4987 * room) : 0);
       cam.position.set(v.tx + Math.sin(v.az) * Math.cos(v.el) * d, v.ty + Math.sin(v.el) * d, v.tz + Math.cos(v.az) * Math.cos(v.el) * d);
       cam.lookAt(v.tx, v.ty, v.tz);
       cam.setViewOffset(W, Hh, -v.ox * W, -v.oy * Hh, W, Hh);
@@ -312,7 +321,14 @@ export function createMine(canvas: HTMLCanvasElement, small: boolean): Mine {
       hemi.color.copy(dayHemi).lerp(nightHemi, night);
 
       const e = v.ex;
-      layers.forEach((g, i) => { g.position.y = LIFT[i] * e; });
+      // focus: one 0..1 weight per layer. Whatever is not in focus fades to a pale ghost.
+      const lit = Math.max(...focus);
+      layers.forEach((g, i) => {
+        g.position.y = LIFT[i] * e;
+        g.scale.set(1 + GROW * focus[i], 1, 1 + GROW * focus[i]);
+        mats[i].dim.value = lit * (1 - focus[i]);
+      });
+      treeMat.color.copy(treeInk).lerp(ghost, mats[0].dim.value * 0.82);
       const gone = smooth(0.05, 0.75, v.md);
       for (let i = 0; i < 3; i++) {
         mats[i].cut.value = gone;
@@ -346,7 +362,7 @@ export function createMine(canvas: HTMLCanvasElement, small: boolean): Mine {
       const y = [-0.1, -0.9, -1.9, -3.4][layer] + layers[layer].position.y;
       let best = { x: side === "left" ? Infinity : -Infinity, y: 0 };
       for (const x of [-H, H]) for (const z of [-H, H]) {
-        v3.set(x, y, z).project(cam);
+        v3.set(x * layers[layer].scale.x, y, z * layers[layer].scale.z).project(cam);
         const sx = ((v3.x + 1) / 2) * W, sy = ((1 - v3.y) / 2) * Hh;
         if (side === "left" ? sx < best.x : sx > best.x) best = { x: sx, y: sy };
       }
