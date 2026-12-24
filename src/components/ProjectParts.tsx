@@ -125,31 +125,20 @@ export function Gauge({ m }: { m: Metric }) {
   const ticks = Array.from({ length: 11 }, (_, i) => -90 + i * 18);
   return (
     <div className="dial raised">
-      <svg ref={ref} viewBox="0 0 200 128" role="img" aria-label={`${m.label}: ${m.display}`}>
-        <defs>
-          <radialGradient id="face" cx="50%" cy="30%" r="80%">
-            <stop offset="0" stopColor="#fffdf8" /><stop offset="1" stopColor="#e5d9ca" />
-          </radialGradient>
-          <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f0d9a8" /><stop offset=".5" stopColor="#b9955c" /><stop offset="1" stopColor="#7d5f33" />
-          </linearGradient>
-        </defs>
-        <path d="M 8 108 A 92 92 0 0 1 192 108 L 192 118 L 8 118 Z" fill="url(#brass)" />
-        <path d="M 14 108 A 86 86 0 0 1 186 108 L 186 114 L 14 114 Z" fill="url(#face)" />
-        <path d={arc(-90, 90, r)} stroke="#d1c3b2" strokeWidth="10" fill="none" strokeLinecap="round" />
-        <path d={arc(-90, ang, r)} stroke="#b9955c" strokeWidth="10" fill="none" strokeLinecap="round" style={{ transition: "all 1.2s cubic-bezier(.23,1,.32,1)", opacity: on ? 1 : 0 }} />
+      <svg ref={ref} viewBox="0 0 200 132" role="img" aria-label={`${m.label}: ${m.display}`}>
+        <path d={arc(-90, 90, r)} stroke="#d3d8d3" strokeWidth="6" fill="none" />
+        <path d={arc(-90, ang, r)} stroke="#f04d12" strokeWidth="6" fill="none" style={{ transition: "all 1.2s cubic-bezier(.23,1,.32,1)", opacity: on ? 1 : 0 }} />
         {ticks.map((t, i) => {
           const [x0, y0] = pt(t, r - 12);
           const [x1, y1] = pt(t, r - (i % 5 === 0 ? 24 : 19));
-          return <line key={t} x1={x0} y1={y0} x2={x1} y2={y1} stroke="#6a5f57" strokeWidth={i % 5 === 0 ? 2 : 1} />;
+          return <line key={t} x1={x0} y1={y0} x2={x1} y2={y1} stroke="#51605c" strokeWidth={i % 5 === 0 ? 2 : 1} />;
         })}
-        <g style={{ transform: `rotate(${on ? ang : -90}deg)`, transformOrigin: "100px 100px", transition: "transform 1.4s cubic-bezier(.34,1.56,.64,1)" }}>
-          <polygon points="97,100 100,34 103,100" fill="#c0392b" stroke="#7d1f12" strokeWidth=".6" />
-          <polygon points="97,100 100,118 103,100" fill="#7d1f12" />
+        <g style={{ transform: `rotate(${on ? ang : -90}deg)`, transformOrigin: "100px 100px", transition: "transform 1.4s cubic-bezier(.22,1,.36,1)" }}>
+          <polygon points="97,100 100,34 103,100" fill="#0e1f1c" />
+          <polygon points="97,100 100,118 103,100" fill="#0e1f1c" />
         </g>
-        <circle cx="100" cy="100" r="8" fill="url(#brass)" stroke="#5c4421" strokeWidth=".8" />
-        <circle cx="98" cy="98" r="2.4" fill="#fff" opacity=".7" />
-        <text x="100" y="86" textAnchor="middle" fontFamily="ui-monospace, Menlo, monospace" fontWeight="700" fontSize="15" fill="#3f3731">{m.display}</text>
+        <circle cx="100" cy="100" r="8" fill="#0e1f1c" />
+        <text x="100" y="126" textAnchor="middle" fontFamily="var(--mono)" fontSize="15" fill="#0e1f1c">{m.display}</text>
       </svg>
       <div className="lbl engraved">{m.label}</div>
     </div>
