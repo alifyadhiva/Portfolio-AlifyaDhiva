@@ -17,7 +17,7 @@ export default function Skills() {
       <div className="sheet-frame">
         <div className="skills-head">
           <p className="label">02 / Skills</p>
-          <h2>under the surface.</h2>
+          <h2>my skills cover all layers.</h2>
         </div>
         <ul className="callouts">
           {LAYERS.map((l, i) => (
