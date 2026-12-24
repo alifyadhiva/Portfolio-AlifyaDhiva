@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
           <section className="pd-section">
             <h2 className="engraved">Project Overview</h2>
-            <div className="sheet stitch" style={{ padding: "26px 30px", fontSize: 16 }}>
+            <div className="overview">
               {p.overview}
             </div>
           </section>
@@ -98,10 +98,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
           <section className="pd-section">
             <h2 className="engraved">System Architecture</h2>
-            <div className="pipeline raised" style={{ position: "relative" }}>
-              <span className="screw tl" /><span className="screw tr" /><span className="screw bl" /><span className="screw br" />
+            <div className="pipeline raised">
               <b className="arch-title">{p.archTitle}</b>
-              <p style={{ color: "#52483f", margin: "8px 0 0", maxWidth: 860 }}>{p.archDesc}</p>
+              <p className="arch-desc">{p.archDesc}</p>
               <div className="pipe-flow">
                 {p.flow.map((f, i) => (
                   <div key={f + i} className="pstep">
@@ -126,7 +125,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {p.metrics && (
             <section className="pd-section">
               <h2 className="engraved">{p.metrics.title}</h2>
-              <p style={{ color: "#52483f", maxWidth: 820 }}>{p.metrics.intro}</p>
+              <p className="arch-desc">{p.metrics.intro}</p>
               <div className="dials">{p.metrics.list.map((m) => <Gauge key={m.label} m={m} />)}</div>
               {p.metrics.notes.length > 0 && (
                 <div className="notes">
@@ -140,12 +139,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
           {p.closing && (
             <section className="pd-section">
-              <div className="sheet stitch" style={{ padding: "22px 28px", fontFamily: "var(--serif)", fontSize: 22 }}>{p.closing}</div>
+              <div className="closing">{p.closing}</div>
             </section>
           )}
 
           {p.related && (
-            <section className="pd-section" style={{ paddingBottom: 70 }}>
+            <section className="pd-section">
               <h2 className="engraved">See other projects</h2>
               <div className="related">
                 {p.related.map((r) => (

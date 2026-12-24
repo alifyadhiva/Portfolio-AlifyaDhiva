@@ -31,7 +31,6 @@ export default function CvPage() {
             </div>
           </div>
           <div className="cv-desk raised">
-            <span className="screw tl" /><span className="screw tr" /><span className="screw bl" /><span className="screw br" />
             {[1, 2].map((p) => (
               <div className="cv-page sheet" key={p}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
