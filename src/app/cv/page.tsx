@@ -34,7 +34,7 @@ export default function CvPage() {
             {[1, 2].map((p) => (
               <div className="cv-page sheet" key={p}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/certs/cv/pages/cv-${p}.jpg`} alt={`CV page ${p}`} width={1500} height={2121} loading={p === 1 ? "eager" : "lazy"} />
+                <img src={`/certs/cv/pages/cv-${p}.jpg`} alt={`CV page ${p}`} width={1504} height={2129} loading={p === 1 ? "eager" : "lazy"} />
               </div>
             ))}
           </div>
