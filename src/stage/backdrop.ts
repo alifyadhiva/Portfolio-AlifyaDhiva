@@ -5,8 +5,11 @@
 export const DAY = "#eceeea";
 export const NIGHT = "#0e1f1c";
 const ACCENT = "#f04d12";
+/** rows of loose pixels below a portrait split */
+export const PIXELS = 3;
+export const cellSize = (w: number) => (w < 760 ? 18 : 26);
 
-export type Band = { top: number; bottom: number; tone: "day" | "night" | "split" };
+export type Band = { top: number; bottom: number; tone: "day" | "night" | "split"; /** portrait: screen y where a split section turns to night */ edge?: number };
 
 const rnd = (x: number, y: number) => {
   const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
@@ -59,7 +62,7 @@ export function createBackdrop(canvas: HTMLCanvasElement) {
     resize(W: number, H: number) {
       w = W; h = H;
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      cell = W < 760 ? 18 : 26;
+      cell = cellSize(W);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       tile = contourTile(w, h, dpr);
     },
@@ -84,13 +87,15 @@ export function createBackdrop(canvas: HTMLCanvasElement) {
         if (bt <= t) return;
         if (b.tone === "night") night(0, t, w, bt - t);
         if (b.tone === "split") {
-          if (portrait) night(0, Math.max(t, b.top + h * 0.6), w, bt - Math.max(t, b.top + h * 0.6));
+          const edge = b.edge ?? b.top + h * 0.6;
+          if (portrait) night(0, Math.max(t, edge), w, bt - Math.max(t, edge));
           else night(Math.round(w / 2), t, w / 2, bt - t);
-          const len = portrait ? w : h, base = portrait ? b.top + h * 0.6 : w / 2;
+          const len = portrait ? w : h, base = portrait ? edge : w / 2;
+          const deep = portrait ? PIXELS : 6; // in portrait the text starts right below the edge
           for (let i = 0; i < Math.ceil(len / cell); i++)
-            for (let k = -6; k < 6; k++) {
+            for (let k = -6; k < deep; k++) {
               const isNight = k >= 0;
-              const near = 1 - Math.abs(k + 0.5) / 6;
+              const near = 1 - Math.abs(k + 0.5) / (isNight ? deep : 6);
               if (rnd(i, k + 40) > near * 0.72) continue;
               const along = i * cell, across = Math.round(base) + k * cell;
               const x = portrait ? along : across, y = portrait ? across : along + b.top;
