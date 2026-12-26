@@ -356,7 +356,7 @@ export const PROJECTS: Project[] = [
     slug: "iris-prediction",
     cat: "ml",
     title: "Iris Species Prediction",
-    kicker: "Image Recognition Program",
+    kicker: "Machine Learning Web App",
     lead: [
       "A machine learning web application that predicts Iris flower species (Setosa, Versicolor, Virginica) from input features.",
       "Built with Streamlit for the front end and a Scikit-learn Random Forest classifier for prediction. Users can enter data manually or upload a CSV file for batch predictions.",
@@ -927,6 +927,15 @@ export const CARDS: Card[] = [
     img: "ni-cover",
     href: "/projects/nickel-grade-estimation/",
     tech: ["Python", "PostgreSQL", "Scikit-learn"],
+  },
+  {
+    id: "iris",
+    cat: "ml",
+    title: "Iris Species Prediction",
+    text: "Random Forest web app that predicts the iris species from four flower measurements, entered by hand or from a CSV file. Code and app are public.",
+    img: "iris1",
+    href: "/projects/iris-prediction/",
+    tech: ["Python", "Scikit-learn", "Streamlit"],
   },
   {
     id: "qgis",
