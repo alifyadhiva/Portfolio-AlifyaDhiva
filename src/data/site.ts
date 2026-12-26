@@ -23,8 +23,7 @@ export const LINKS = {
 
 export const PERSON = {
   name: "Alifya Awalia Dhiva",
-  role: "Geospatial Data Engineer | Mining Data Systems",
-  roles: "Geospatial Data Engineer & Geologist for mining data",
+  role: "Data Engineer, Geologist, and GIS Specialist",
   tagline:
     "I build data-driven solutions through dashboards, database systems, WebGIS and spatial analysis to support operational, geological, and mining decision-making",
 };
