@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://alifyadhiva.vercel.app"),
-  title: "Alifya Awalia Dhiva | Data Engineer, GIS Analyst & Geologist",
+  title: "Alifya Awalia Dhiva | Data Engineer, Geologist, and GIS Specialist",
   description:
     "Portfolio of Alifya Awalia Dhiva: dashboards, ETL pipelines, database systems, WebGIS and spatial analysis for mining and geological decision-making.",
   openGraph: {
-    title: "Alifya Awalia Dhiva | Data Engineer, GIS Analyst & Geologist",
+    title: "Alifya Awalia Dhiva | Data Engineer, Geologist, and GIS Specialist",
     description: "Dashboards, database systems, WebGIS and spatial analysis for mining decisions.",
     images: ["/img/portrait.jpg"],
   },
