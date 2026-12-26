@@ -316,8 +316,8 @@ export const PROJECTS: Project[] = [
       "Uploaded images are preprocessed (resize, normalize) before being passed to the trained YOLO classification model. The prediction engine returns the most probable mineral class and confidence score. Streamlit builds the interface, Plotly the charts, and Hugging Face Spaces hosts it publicly.",
     flow: ["Image Upload", "Preprocessing", "YOLO Classification", "Prediction", "Streamlit + Plotly"],
     images: [
-      { src: "min1", cap: "Upload & classify" },
-      { src: "min2", cap: "Confidence chart" },
+      { src: "min1", cap: "Quartz photo upload (photo: Robert Nunnally, CC BY 2.0)" },
+      { src: "min2", cap: "Result: quartz, 99.80% confidence" },
       { src: "min-cm", cap: "Confusion matrix" },
     ],
     metrics: {
@@ -452,8 +452,8 @@ export const PROJECTS: Project[] = [
       { title: "Predict", items: ["Grade interpolation", "Uncertainty estimation, depth-based analysis", "Scenario simulation"] },
     ],
     images: [
-      { src: "ni1", cap: "Nickel Grade Estimation app" },
-      { src: "ni2", cap: "Input data & prediction result" },
+      { src: "ni1", cap: "Manual input: coordinates and depth" },
+      { src: "ni2", cap: "Prediction result" },
       { src: "ni-heat", cap: "Correlation heatmap (EDA)" },
       { src: "ni-models", cap: "Model comparison" },
     ],
