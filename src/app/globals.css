@@ -80,6 +80,7 @@ html[data-nav="split"] .nav-home { background: transparent; }
 .hero-note::before { content: ""; position: absolute; z-index: -1; inset: -3rem -5rem -3rem -4rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--night) 88%, transparent) 55%, transparent); }
 .hero-links { display: flex; gap: 1.2rem; margin-top: 1rem; }
 .hero-links a { padding: .4rem 0; }
+.hero-role { display: none; }
 .hint { margin-top: .6rem; font-size: var(--small); color: #a9bab4; }
 
 /* ---------- chapters over the stage ---------- */
@@ -352,6 +353,7 @@ details li::before { content: ""; position: absolute; left: 0; top: .55em; width
   .id-mark { top: auto; bottom: 34svh; border: 0; padding: 0; display: none; }
   .hero-note { left: 0; right: 0; bottom: 0; width: auto; padding: 1rem var(--gutter) 1.8rem; background: color-mix(in srgb, var(--night) 95%, transparent); }
   .hero-note p { max-width: 34rem; }
+  .hero-role { display: block; font-weight: 500; color: #eef2ee; margin-bottom: .5rem; }
   .hero-note::before { display: none; }
   .chapter, .chapter.to-right { align-items: flex-end; justify-content: flex-start; padding: 54svh 0 0; min-height: 0; }
   .chapter + .chapter { margin-top: 0; }

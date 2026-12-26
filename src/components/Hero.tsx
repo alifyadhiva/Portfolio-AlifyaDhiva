@@ -6,10 +6,10 @@ export default function Hero() {
       <h1 className="wordmark">Alifya<span className="sr-only"> Awalia Dhiva</span></h1>
       <div className="id-mark">
         <b>{PERSON.name}</b>
-        <span>Geospatial data engineer</span>
-        <span>Geologist</span>
+        <span>{PERSON.role}</span>
       </div>
       <div className="hero-note">
+        <p className="hero-role">{PERSON.role}</p>
         <p>{PERSON.tagline}.</p>
         <p className="hero-links">
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
