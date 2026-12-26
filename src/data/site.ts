@@ -107,7 +107,6 @@ export const JOBS: Job[] = [
       "Cut daily reporting time from about 1 hour to under 1 minute by automating a manual process.",
       "Built One Portal Data's document control workflows: role assignment, access requests, and approvals with sign-off.",
       "Built WebGIS tools for measurement, drillhole visualization and exploration progress tracking.",
-      "500+ drillholes logged alongside the database role.",
     ],
     stack: ["PostgreSQL", "Supabase", "Neon", "Python", "PostGIS", "GeoServer", "Leaflet", "Surpac"],
   },
@@ -129,9 +128,9 @@ export const JOBS: Job[] = [
     achievements: [
       "Led end-to-end desk-study evaluations that gave technical recommendations for acquisitions and capital allocation.",
       "Produced isopach, isograde and other parameter maps using ordinary kriging, IDW and neural network interpolation.",
-      "Standardized geological modeling workflows in line with international reporting standards, including JORC.",
+      "Standardized geological modeling workflows.",
     ],
-    stack: ["Remote sensing", "DEM", "Ordinary kriging", "IDW", "ANN", "JORC"],
+    stack: ["Remote sensing", "DEM", "Ordinary kriging", "IDW", "ANN"],
   },
   {
     id: "geodb",
